@@ -12,8 +12,8 @@ for(const source of scripts) new vm.Script(source); // Parse all inline scripts.
 const nav=html.match(/const labels=\{([^}]+)\};/);
 assert.ok(nav);
 assert.deepEqual([...nav[1].matchAll(/([a-z]+):\[/g)].map(x=>x[1]),
- ['drive','live','monthly','history','print','shift','manage','settings']);
-assert.match(html,/grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/);
+ ['drive','live','monthly','history','print','analysis','shift','manage','handoff','settings']);
+assert.match(html,/grid-template-columns:repeat\(6,minmax\(0,1fr\)\)/);
 assert.doesNotMatch(html,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\);overflow:visible/);
 assert.doesNotMatch(html,/tab==='data'\?/);
 assert.match(html,/function renderFileManagement\(\)/);
@@ -41,7 +41,7 @@ const model={version:1,activeId:'shift-open',prefs:{driver:'他の設定は保�
  shifts:[closed,ongoing]};
 const before=JSON.stringify(model);
 const ctx={
- model,Array,String,memberDiary:()=>false,
+ model,Array,String,memberDiary:()=>false,deviceMode:'writer',accountScopeLoaded:true,canEditNow:()=>true,writerLoadGate:false,localSaveLabel:()=> 'IndexedDB',syncUI:{status:()=>({conflicts:[]})},
  titleBlock:(title)=>'<h1>'+title+'</h1>',
  shortTime:(s)=>String(s||'').slice(0,5),
  safeText:s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;')
@@ -50,9 +50,10 @@ const ctx={
  money:x=>Number(x).toLocaleString('ja-JP')+'円'
 };
 vm.createContext(ctx);
-vm.runInContext(html.slice(start,end),ctx);
+const retainedStart=html.indexOf('function deviceRetainedDuties(){'),retainedEnd=html.indexOf('/* その他 >',retainedStart);
+vm.runInContext(html.slice(retainedStart,retainedEnd)+html.slice(start,end),ctx);
 const displayed=ctx.renderDataManagement();
-assert.ok(displayed.includes('端末に保存された乗務'));
+assert.ok(displayed.includes('端末内に保持中の日報'));
 assert.ok(displayed.includes('shift-closed'));
 assert.ok(displayed.includes('shift-open'));
 assert.ok(displayed.includes('6,400円'));
@@ -60,15 +61,22 @@ assert.ok(displayed.includes('15,100円'));
 assert.ok(displayed.includes('未入庫'));
 assert.ok(displayed.includes('入庫済み'));
 assert.ok(displayed.includes('乗務中'));
-assert.equal((displayed.match(/data-action="deleteShift"/g)||[]).length,2);
+assert.equal((displayed.match(/data-action="deleteShift"/g)||[]).length,1);
+assert.match(displayed,/乗務中・未入庫のため削除不可/);
 assert.ok(displayed.indexOf('shift-open')<displayed.indexOf('shift-closed'));
 assert.ok(!displayed.includes('<script>alert(1)</script>'));
-assert.ok(displayed.includes('JSONバックアップ'));
-assert.ok(displayed.includes('手動のゴミ箱移動は別操作'));
+assert.match(html,/JSONバックアップ・復元/);
+assert.match(displayed,/クラウド側の全日報ではありません/);
 assert.equal(JSON.stringify(model),before);
+ctx.deviceMode='viewer';ctx.viewerLocalModel=model;
+assert.match(ctx.renderDataManagement(),/閲覧専用：クラウド照合は行いません/);
+assert.match(ctx.renderDataManagement(),/data-action="deleteShift"[^>]*disabled/);
+ctx.deviceMode='writer';ctx.accountScopeLoaded=false;
+assert.doesNotMatch(ctx.renderDataManagement(),/shift-closed/,'unloaded account must not expose retained duties');
+ctx.accountScopeLoaded=true;
 ctx.model={...model,activeId:null,shifts:[]};
 const empty=ctx.renderDataManagement();
-assert.ok(empty.includes('削除する乗務はありません'));
+assert.ok(empty.includes('この端末に保持している日報はありません'));
 assert.ok(!empty.includes('data-action="deleteShift"'));
 
 require('../device-management.js');

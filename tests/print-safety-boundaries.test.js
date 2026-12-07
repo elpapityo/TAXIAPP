@@ -54,9 +54,10 @@ const baseRecords = [
   {kind: 'cancel', status: 'complete', raw: {K: 7000}}
 ];
 sourceShift = {date: '2026-10-21', records: baseRecords};
-meterOnSheet = 1250;
+let printedCancel=7000;
+meterOnSheet=1250+printedCancel;
 const readOnlyPrintSheet = {
-  getRange: () => ({getValue: () => meterOnSheet,
+  getRange: address => ({getValue: () => {assert.ok(['X23','AG25'].includes(address));return address==='AG25'?printedCancel:meterOnSheet;},
     setValue: () => { mutations++; throw Error('test must not mutate'); }})
 };
 const spreadsheet = {
@@ -95,14 +96,16 @@ sourceShift = {date: '2026-10-21', records: baseRecords};
 missingSecond = true;
 reject(/印刷用シートがありません/);
 missingSecond = false;
-meterOnSheet = 1251;
+meterOnSheet = 1251+printedCancel;
 reject(/メーター売上が一致しません/);
 assert.equal(notices.length, 0, 'failed validation must not display success');
-meterOnSheet = 1250;
+meterOnSheet = 1250+printedCancel;
 toastFails = true;
 assert.equal(runtime.applySelectedPrintShift().meter, 1250,
   'a toast delivery error must not block a verified print');
 assert.ok(logs.some(s => s.includes('TAXIAPP_PRINT_CHECK_OK')));
+printedCancel=0;meterOnSheet=1250;
+assert.equal(runtime.applySelectedPrintShift().meter,1250,'zero-cancellation duty also prints correctly');
 assert.equal(mutations, 0, 'print verification should never change a sheet cell');
 assert.equal(uiCalled, 0, 'modal dialogs must not block Apps Script');
 assert.ok(flushed >= 2);
