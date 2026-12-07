@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TAXIAPP">
 <meta name="description" content="TAXIAPP 乗務日報・営業支援">
-<title>TAXIAPP v0.3.263 — 乗務日報</title>
+<title>TAXIAPP v0.3.264 — 乗務日報</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:#1a314a;background:#f4f7fa;line-height:1.55;font-synthesis:none;--blue:#1768b8;--dark:#162a45;--teal:#087f7c;--line:#dce4ee;--muted:#687b91;--sheet:#fff;--sky:#eef6ff}
 *{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}a{color:var(--blue)}.boot{padding:60px;text-align:center}.layout{max-width:1380px;margin:auto;padding:18px 24px 90px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;gap:12px;align-items:center}.brand-icon{display:grid;place-items:center;width:45px;height:45px;background:linear-gradient(135deg,#1768b8,#075e75);color:#fff;border-radius:14px;font-size:22px;box-shadow:0 6px 18px #13578e22}.brand-name{font-size:23px;font-weight:850;line-height:1.15;letter-spacing:-.8px}.brand-tag{font-size:11px;font-weight:650;letter-spacing:1px;color:var(--muted)}.status-pill{font-size:12px;color:#236262;background:#e0f4ee;border:1px solid #afe0d3;border-radius:30px;padding:6px 12px;font-weight:750}.status-pill.stop{color:#64738a;background:#edf1f7;border-color:#dae1eb}.content-layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:23px}.sidebar{align-self:start;position:sticky;top:16px}.card{border:1px solid var(--line);background:var(--sheet);border-radius:17px;box-shadow:0 3px 16px #233c5709;padding:22px;margin-bottom:18px}.nav{padding:12px}.nav button{width:100%;text-align:left;display:flex;align-items:center;gap:12px;background:transparent;border:0;border-radius:11px;padding:14px 15px;color:#536780;font-weight:700}.nav button:hover{background:#f4f8fc}.nav button.selected{color:#165ca7;background:#eaf4ff;box-shadow:inset 3px 0 #247bd0}.nav-ico{font-size:19px;min-width:24px}.nav-label{font-size:14px}.sidebar-note{font-size:12px;color:var(--muted);line-height:1.8;padding:4px 12px}.eyebrow{font-size:11px;color:#3a759c;font-weight:800;letter-spacing:1.25px;margin:0 0 4px}.h1{font-size:27px;letter-spacing:-.7px;font-weight:850;line-height:1.3;margin:0}.h2{font-size:19px;letter-spacing:-.3px;margin:0}.subtle{color:var(--muted)}.small{font-size:12px}.section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 16px}.meta{font-size:13px;color:var(--muted);line-height:1.8}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.metric{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 16px 14px}.metric .label{font-size:12px;font-weight:650;color:var(--muted)}.metric strong{display:block;font-weight:850;font-size:23px;letter-spacing:-1px;font-variant-numeric:tabular-nums;margin-top:3px}.metric small{display:block;font-size:11px;color:var(--muted)}.metric.highlight{background:linear-gradient(140deg,#193858,#16324d);border-color:#254c69;color:white}.metric.highlight .label,.metric.highlight small{color:#c5dbe8}.hero{border:1px solid #cddff0;background:linear-gradient(130deg,#f1f7ff,#fff 65%);padding:26px}.hero-top{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}.hero-heading{font-size:23px;margin:0 0 5px;font-weight:840}.helper{font-size:13px;color:#647791;margin:5px 0 16px}.pill{display:inline-flex;align-items:center;border-radius:100px;background:#e5f2ff;color:#14588b;border:1px solid #cfe2f5;font-size:11px;font-weight:800;padding:5px 11px}.pill.mint{background:#dcf3ef;color:#136c64;border-color:#bce6df}.pill.amber{background:#fff0da;color:#9c5f10;border-color:#f4d5a7}.btn{border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--dark);font-weight:800;font-size:14px;padding:12px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:47px;text-decoration:none}.btn:hover{filter:brightness(.97)}.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #82baf0;outline-offset:2px}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.primary:hover{background:#0e58a0}.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}.btn.dark{background:var(--dark);border-color:var(--dark);color:#fff}.btn.red{border-color:#e2a8a8;color:#aa3737;background:#fff}.btn.ghost{background:transparent}.btn.big{font-size:19px;padding:17px 23px;min-height:66px;border-radius:14px}.btn.fill{width:100%}.action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.field{display:block;min-width:0}.field .field-label{display:block;font-size:12px;color:#485d77;font-weight:780;margin-bottom:6px}.field .field-sub{font-size:10px;color:var(--muted);margin-left:5px}.control{display:block;width:100%;border:1px solid #c8d4e2;border-radius:10px;background:#fff;color:#18324c;font-size:17px;padding:11px 13px;min-height:46px;font-variant-numeric:tabular-nums}.control:focus{border-color:#3283c9;box-shadow:0 0 0 2px #dceeff;outline:none}.control[readonly]{background:#eef2f6;color:#60748b}.control::placeholder{color:#a2aec0}.mini-control{max-width:245px}.selector{display:flex;flex-wrap:wrap;gap:7px}.chip{background:white;border:1px solid #cad7e5;border-radius:10px;min-height:45px;min-width:60px;padding:8px 15px;color:#3e536b;font-weight:830}.chip.active{background:#e0efff;border:2px solid #1768b8;color:#145f9a;padding:7px 14px}.chip.label-chip{font-size:13px}.caption-note{font-size:12px;color:#6c7b8d;margin-top:8px}.divider{border:0;border-top:1px solid #e5eaf0;margin:20px 0}.subsection{font-size:15px;margin:17px 0 12px}.stepper{display:flex;align-items:center;gap:8px}.step-num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#dbefff;color:#1464a0;font-size:13px;font-weight:900}.step-name{font-weight:850;font-size:15px}.tag{font-size:11px;color:var(--muted);font-weight:750}.panel-strip{padding:14px 17px;border:1px solid #bbdfd8;background:#ebfaf5;border-radius:11px;margin:16px 0;font-size:13px;color:#285b58}.warn{background:#fff5e4;border:1px solid #f3d7a1;color:#84550e;border-radius:11px;padding:13px 15px;font-size:13px;margin:14px 0}.danger-note{background:#fff1f1;border:1px solid #eac1c1;color:#a33b3b;border-radius:11px;padding:13px 15px;font-size:13px;margin:14px 0}.progress-track{height:9px;background:#e6edf4;border-radius:6px;overflow:hidden;margin:10px 0}.progress-track span{display:block;height:100%;background:#1768b8;border-radius:6px}.details{border:1px solid var(--line);border-radius:13px;background:#fff;margin-top:17px;overflow:hidden}.details summary{cursor:pointer;font-weight:800;padding:17px 19px;background:#f9fbfd}.details .inner{padding:18px}.details .form-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.table-wrap{overflow-x:auto}.data-table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}.data-table th{background:#f3f7fa;color:#5b7088;font-size:12px;font-weight:800}.data-table td,.data-table th{padding:12px 11px;text-align:left;border-bottom:1px solid #e7edf2}.data-table tbody tr:hover{background:#f9fbfe}.empty-state{text-align:center;padding:45px 12px;color:var(--muted)}.empty-state .illustration{font-size:36px;display:block;margin-bottom:8px}.history-detail-section{margin-top:14px}.history-record-detail{margin:12px 0;border:1px solid var(--line,#ccd5df);border-radius:10px;overflow:hidden}.history-record-detail>summary{padding:13px 15px;font-weight:800;cursor:pointer;line-height:1.7}.history-record-detail>summary small{font-size:12px;color:var(--muted);font-weight:600}.history-record-detail>.inner{padding:12px 15px 18px}.history-record-detail .subsection{margin:14px 0 8px}.history-fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}.history-fact{border-bottom:1px dashed #e0e7ef;padding:8px 0;min-width:0;display:flex;justify-content:space-between;gap:8px;align-items:start}.history-fact span{color:var(--muted);font-size:12px}.history-fact strong{text-align:right;font-size:13px;overflow-wrap:anywhere}.history-payment-table{white-space:normal}.history-payment-table tfoot th{background:#eef5fc;color:var(--ink,#1e334b)}@media(max-width:700px){.history-fact-grid{grid-template-columns:1fr}.history-payment-table td,.history-payment-table th{padding:9px 6px}.history-record-detail>summary{font-size:13px}}.record-actions{display:flex;gap:5px}.linkbutton{padding:5px;border:0;background:none;color:var(--blue);font-weight:750;font-size:12px}.linkbutton.danger{color:#b74343}.footnote{font-size:11px;color:var(--muted);margin:13px 0 0}.stats-split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.statline{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px dashed #e0e7ef;gap:12px;font-size:14px}.statline:last-child{border:0}.statline b{font-variant-numeric:tabular-nums;font-size:16px}.sheet-page{border:1px solid var(--line);border-radius:13px;padding:18px;margin:13px 0;background:#fff}.sheet-page h3{margin:0 0 6px;font-size:16px}.sheet-page .pageslots{display:flex;flex-wrap:wrap;gap:5px;margin-top:13px}.slot{font-size:11px;border:1px solid #cbd8e5;border-radius:5px;background:#f5f8fc;padding:4px 6px;color:#596d80}.slot.on{border-color:#a4d7c9;color:#076f66;background:#e9f9f3}.toast{position:fixed;left:50%;bottom:85px;transform:translate(-50%,12px);z-index:50;color:#fff;background:#1a3855;box-shadow:0 5px 30px #05152633;padding:11px 20px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw}.toast.visible{opacity:1;transform:translate(-50%,0)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
@@ -4558,7 +4558,7 @@ function renderHighwaySections(d,mode){
   return '<div class="highway-section-row" data-hwy-row="'+index+'"><div class="highway-section-header"><strong>'+
    (mode==='実'?'実車':'空車')+'高速 '+(n+1)+'区間</strong><button class="btn" type="button" data-action="highwayRemove" data-id="'+index+'">この区間を削除</button></div>'+
    '<div class="form-grid">'+['entryIC','entryTime','entryKm','exitIC','exitTime','exitKm','fee'].map(k=>fieldHtml(seg,index,k)).join('')+'</div>'+
-   '<p class="caption-note">区間距離：'+(km===null?'未記録':km.toFixed(1)+' km')+' ／ 免除距離：'+exempt+'</p></div>';
+   '<p class="caption-note" data-hwy-distance-summary>区間距離：'+(km===null?'未記録':km.toFixed(1)+' km')+' ／ 免除距離：'+exempt+'</p></div>';
  }).join('');
 }
 
@@ -9704,6 +9704,97 @@ function rebaseNativeTripAfterManual(shift,value,stillCurrent){
   saveLater();
  }).catch(()=>{ /* No GPS notice for manual input. */ });
 }
+// Highway endpoints share the normal diary's current GPS baseline. A
+// historical correction must not reset the live counter at today's location.
+const highwayGpsRequests=new WeakMap();
+function invalidateHighwayGps(seg,key){
+ const requests=highwayGpsRequests.get(seg);
+ if(requests)delete requests[key];
+}
+function captureHighwayDistance(shift,draft,seg,key,automatic=false){
+ if(!canEditNow()||!shift||shift.endedAt||shift.endedIso||draft?.editId||
+    !distanceEnabled('S')||!['entryKm','exitKm'].includes(key)||
+    (automatic&&(!nativeAutoDistanceEnabled()||String(seg[key]??'').trim())))return Promise.resolve(false);
+ if(!nativeDiaryGpsEnabled()){
+  if(!automatic)toast('Android GPS距離ラボの接続を確認してください。',true);
+  return Promise.resolve(false);
+ }
+ const bridge=window.TAXIAPP_EXTERNAL_GPS,scope=accountScopeGeneration,uid=accountScope.uid;
+ const timeKey=key==='entryKm'?'entryTime':'exitTime',before=String(seg[key]??''),beforeTime=String(seg[timeKey]??'');
+ const requests=highwayGpsRequests.get(seg)||{};highwayGpsRequests.set(seg,requests);
+ const token={};requests[key]=token;
+ const originalBase=bridge.baseline(localStorage,shift.id);
+ const current=()=>canEditNow()&&accountScopeGeneration===scope&&accountScope.uid===uid&&
+   getShift()===shift&&!shift.endedAt&&!shift.endedIso&&shift.draft===draft&&!draft.editId&&
+   draft.meta?.highwaySections?.includes(seg)&&nativeDiaryGpsEnabled()&&distanceEnabled('S')&&
+   (!automatic||nativeAutoDistanceEnabled())&&requests[key]===token&&
+   String(seg[key]??'')===before&&String(seg[timeKey]??'')===beforeTime;
+ return bridge.read(localStorage,fetch,{shiftId:shift.id}).then(gps=>{
+  if(!current())return false;
+  const activeBase=bridge.baseline(localStorage,shift.id);
+  // No estimate from a stale or restarted counter, or from a concurrently changed checkpoint.
+  if(!originalBase||!activeBase||originalBase.runId!==gps.runId||
+     JSON.stringify(originalBase)!==JSON.stringify(activeBase))
+   throw Error('車両トリップを確認し、GPS基準を再設定してください');
+  const base=nativeDistanceBase(shift,gps),value=bridge.calculated(gps.tripKm,base,gps.runId).toFixed(1);
+  if(!Number.isFinite(gps.capturedAt))throw Error('GPS取得時刻が不正です');
+  const index=draft.meta.highwaySections.indexOf(seg);
+  seg[key]=value;
+  if(!beforeTime.trim())seg[timeKey]=stamp(new Date(gps.capturedAt)).slice(0,5);
+  seg.gpsCheckpoints??={};seg.gpsCheckpoints[key]={rawGpsKm:gps.tripKm,runId:gps.runId,at:gps.capturedAt,km:value};
+  const lastAt=Date.parse(shift.externalGpsSnapshot?.at||'');
+  if(!Number.isFinite(lastAt)||gps.capturedAt>=lastAt)
+   shift.externalGpsSnapshot={tripKm:Number(value),rawGpsKm:gps.tripKm,runId:gps.runId,at:new Date(gps.capturedAt).toISOString()};
+  for(const field of [key,timeKey])for(const input of appEl.querySelectorAll('[data-hwy-index="'+index+'"][data-hwy-field="'+field+'"]'))
+   if(document.activeElement!==input)input.value=seg[field];
+  refreshHighwayDistanceSummary(seg,index);
+  saveLater();updateElapsedTimer();showHighwayCaptureConfirm(shift,seg,index);
+  toast('高速のGPS距離 '+value+'km を入力しました。');return true;
+ }).catch(error=>{if(current())toast('GPS距離を取得できません：'+error.message,true);return false;})
+ .finally(()=>{if(requests[key]===token)delete requests[key];});
+}
+function refreshHighwayDistanceSummary(seg,index){
+ const km=window.TAXIAPP_HIGHWAY_SECTIONS.entryDistance(seg);
+ const exempt=km===null?'未計算':(Math.round(km*.75*1000)/1000).toFixed(3)+' km';
+ for(const line of appEl.querySelectorAll('[data-hwy-row="'+index+'"] [data-hwy-distance-summary]'))
+  line.textContent='区間距離：'+(km===null?'未記録':km.toFixed(1)+' km')+' ／ 免除距離：'+exempt;
+}
+function correctHighwayCheckpoint(shift,draft,seg,key,value){
+ if(draft.editId||!canEditNow()||!nativeDiaryGpsEnabled()||
+    !distanceEnabled('S')||number(value)===null||number(value)<0)return;
+ const checkpoint=seg.gpsCheckpoints?.[key],base=window.TAXIAPP_EXTERNAL_GPS.baseline(localStorage,shift.id);
+ // Earlier endpoints are record edits, not a current vehicle-trip reading.
+ const sections=draft.meta.highwaySections,ix=sections.indexOf(seg);
+ if((key==='entryKm'&&String(seg.exitKm??'').trim())||
+    sections.slice(ix+1).some(x=>String(x.entryKm??'').trim()||String(x.exitKm??'').trim())||
+    String(draft.raw?.L??'').trim())return;
+ const bridge=window.TAXIAPP_EXTERNAL_GPS;
+ if(checkpoint){
+  if(base?.runId!==checkpoint.runId||!Number.isFinite(checkpoint.at))return;
+  const latest=Date.parse(shift.externalGpsSnapshot?.at||'');
+  if(shift.externalGpsManualPending||shift.externalGpsDeparturePending||
+     (Number.isFinite(latest)&&latest>checkpoint.at)||(base.at>checkpoint.at&&base.gps!==checkpoint.rawGpsKm))return;
+  // Reuse the raw GPS position at the actual entry/exit, not the current location.
+  bridge.recordManual(localStorage,shift.id,checkpoint.rawGpsKm,value,checkpoint.runId);
+  if(!shift.externalGpsManualPending&&!shift.externalGpsDeparturePending)
+   shift.externalGpsSnapshot={tripKm:Number(value),rawGpsKm:checkpoint.rawGpsKm,runId:checkpoint.runId,at:new Date(checkpoint.at).toISOString()};
+  return;
+ }
+ // No old GPS checkpoint is available; current manual trip may establish
+ // the baseline only at the current endpoint. Do not auto-read for OFF.
+ if(!nativeAutoDistanceEnabled()){shift.externalGpsManualPending=true;return;}
+ const recordedTime=String(seg[key==='entryKm'?'entryTime':'exitTime']??'').trim();
+ if(recordedTime&&recordedTime.slice(0,5)!==stamp().slice(0,5)){
+  shift.externalGpsManualPending=true;
+  toast('過去の高速距離を修正しました。次のGPS取得前に現在の車両トリップで基準を再設定してください。',true);return;
+ }
+ const scope=accountScopeGeneration,uid=accountScope.uid;
+ const requests=highwayGpsRequests.get(seg)||{};highwayGpsRequests.set(seg,requests);
+ const token={};requests[key]=token;
+ rebaseNativeTripAfterManual(shift,value,a=>accountScopeGeneration===scope&&accountScope.uid===uid&&
+   a===shift&&a.draft===draft&&draft.meta?.highwaySections?.includes(seg)&&String(seg[key])===value&&requests[key]===token&&
+   JSON.stringify(bridge.baseline(localStorage,shift.id))===JSON.stringify(base));
+}
 function handleInput(e){const target=e.target;const s=getShift();
  if(target.id==='historyEditPickup'||target.id==='historyEditDropoff'||
     target.matches?.('[data-history-edit-field],[data-history-edit-meta],[data-history-edit-split],[data-history-highway-field]')){
@@ -9717,14 +9808,21 @@ function handleInput(e){const target=e.target;const s=getShift();
  if(target.dataset.hwyIndex!==undefined&&target.dataset.hwyField){
   const draft=s?.draft,items=draft?.meta?.highwaySections;
   const ix=Number(target.dataset.hwyIndex),key=target.dataset.hwyField;
-  if(e.type!=='change'&&!['roadName','entryIC','exitIC'].includes(key))return;
+  if(e.type!=='change'&&!['roadName','entryIC','exitIC','entryKm','exitKm','entryTime','exitTime'].includes(key))return;
   if(!Array.isArray(items)||!Number.isInteger(ix)||ix<0||ix>=items.length||
    !['roadName','entryIC','entryTime','entryKm','exitIC','exitTime','exitKm','fee'].includes(key))return;
-  if(key==='entryKm'||key==='exitKm'){
+  const seg=items[ix],distance=key==='entryKm'||key==='exitKm';
+  if(distance||key==='entryTime'||key==='exitTime')invalidateHighwayGps(seg,distance?key:key==='entryTime'?'entryKm':'exitKm');
+  if(distance&&e.type==='change'){
     if(target.value.trim()&&kmOne(target.value)==='')return;
     target.value=kmOne(target.value);
   }
-  items[ix][key]=target.value;saveLater();if(key==='fee')updateEstimate();return;
+  seg[key]=target.value;
+  if(distance&&e.type==='change'){
+   correctHighwayCheckpoint(s,draft,seg,key,target.value);
+   refreshHighwayDistanceSummary(seg,ix);updateElapsedTimer();
+  }
+  saveLater();if(key==='fee')updateEstimate();return;
  }
  if(e.type==='change'&&target.matches?.('input[data-number-kind="distance"]')&&String(target.value).trim()!==''){
   const rounded=kmOne(target.value);if(rounded!=='')target.value=rounded;
@@ -10433,26 +10531,15 @@ appEl.addEventListener('click',event=>{
   const shift=getShift(),sections=shift?.draft?.meta?.highwaySections;
   if(!Array.isArray(sections)||!sections[index]||!['entryTime','exitTime'].includes(key))return;
   const seg=sections[index],distKey=key==='entryTime'?'entryKm':'exitKm';
+  invalidateHighwayGps(seg,distKey);
   seg[key]=stamp().slice(0,5);
   const field=hwyTime.parentElement?.querySelector('[data-hwy-field="'+key+'"]');
   if(field)field.value=seg[key];
   saveLater();
   void searchHighwayIcOnCapture(key,index);
-  if(nativeDiaryGpsEnabled()&&!String(seg[distKey]??'').trim()){
-    const shiftId=shift.id,recordId=shift.draft.id,uid=accountScope.uid;
-    window.TAXIAPP_EXTERNAL_GPS.read(localStorage,fetch,{shiftId}).then(gps=>{
-      const current=getShift();
-      if(!canEditNow()||accountScope.uid!==uid||current?.id!==shiftId||current.draft?.id!==recordId||
-        !nativeDiaryGpsEnabled()||
-        !current.draft?.meta?.highwaySections?.includes(seg)||String(seg[distKey]??'').trim())return;
-      const base=window.TAXIAPP_EXTERNAL_GPS.baseline(localStorage,shiftId);
-      seg[distKey]=window.TAXIAPP_EXTERNAL_GPS.calculated(gps.tripKm,base,gps.runId).toFixed(1);
-      const el=appEl.querySelector('[data-hwy-index="'+index+'"][data-hwy-field="'+distKey+'"]');
-      if(el&&document.activeElement!==el)el.value=seg[distKey];
-      saveLater();showHighwayCaptureConfirm(current,seg,index);
-      toast('高速の時刻とGPS距離を入力しました。');
-    }).catch(error=>toast('時刻を記録しました。GPS距離は取得できません：'+error.message,true));
-  }else{showHighwayCaptureConfirm(shift,seg,index);toast('高速の時刻を記録しました。距離を確認してください。');}
+  if(nativeAutoDistanceEnabled()&&nativeDiaryGpsEnabled()&&distanceEnabled('S')&&!String(seg[distKey]??'').trim())
+   void captureHighwayDistance(shift,shift.draft,seg,distKey,true);
+  else{showHighwayCaptureConfirm(shift,seg,index);toast('高速の時刻を記録しました。距離を確認してください。');}
   return;
  }
  const nearby=event.target.closest('[data-hwy-nearby]');
@@ -10468,29 +10555,7 @@ appEl.addEventListener('click',event=>{
   const shift=getShift(),draft=shift?.draft,seg=draft?.meta?.highwaySections?.[index];
   if(!seg||!['entryKm','exitKm'].includes(key))return;
   void searchHighwayIcOnCapture(key,index);
-  if(!nativeDiaryGpsEnabled()){
-   toast('Android GPS距離ラボの接続を確認してください。',true);return;
-  }
-  const shiftId=shift.id,recordId=draft.id,uid=accountScope.uid,timeKey=key==='entryKm'?'entryTime':'exitTime';
-  const oldValue=String(seg[key]??'');
-  window.TAXIAPP_EXTERNAL_GPS.read(localStorage,fetch,{shiftId}).then(gps=>{
-   const current=getShift();
-   if(!canEditNow()||accountScope.uid!==uid||current?.id!==shiftId||current.draft?.id!==recordId||
-      current.draft?.meta?.highwaySections?.[index]!==seg||String(seg[key]??'')!==oldValue)return;
-   const base=nativeDistanceBase(current,gps);
-   const value=window.TAXIAPP_EXTERNAL_GPS.calculated(gps.tripKm,base,gps.runId).toFixed(1);
-   const now=new Date(gps.capturedAt);
-   if(!Number.isFinite(now.getTime()))throw Error('GPS取得時刻が不正です');
-   const time=stamp(now).slice(0,5);
-   seg[key]=value;
-   if(!String(seg[timeKey]??'').trim())seg[timeKey]=time;
-   const distanceInput=appEl.querySelector('[data-hwy-index="'+index+'"][data-hwy-field="'+key+'"]');
-   const timeInput=appEl.querySelector('[data-hwy-index="'+index+'"][data-hwy-field="'+timeKey+'"]');
-   if(distanceInput)distanceInput.value=value;
-   if(timeInput)timeInput.value=seg[timeKey];
-   saveLater();showHighwayCaptureConfirm(current,seg,index);
-   toast('高速のGPS距離 '+value+'km・時刻 '+seg[timeKey]+' を確認しました。');
-  }).catch(error=>toast('GPS距離を取得できません：'+error.message,true));
+  void captureHighwayDistance(shift,draft,seg,key);
   return;
  }
  const step=event.target.closest('[data-km-step]');

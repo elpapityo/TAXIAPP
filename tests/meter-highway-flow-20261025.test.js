@@ -13,10 +13,10 @@ assert.match(html,/data-hwy-gps/);
 assert.match(html,/data-hwy-distance-field/);
 assert.match(html,/timeKey=key==='entryKm'\?'entryTime':'exitTime'/);
 assert.match(html,/seg\[key\]=value;/);
-assert.match(html,/if\(!String\(seg\[timeKey\]\?\?''\)\.trim\(\)\)seg\[timeKey\]=time;/);
-assert.match(html,/showHighwayCaptureConfirm\(current,seg,index\)/);
+assert.match(html,/if\(!beforeTime\.trim\(\)\)seg\[timeKey\]=stamp\(/);
+assert.match(html,/showHighwayCaptureConfirm\(shift,seg,index\)/);
 assert.match(html,/!String\(seg\[distKey\]\?\?''\)\.trim\(\)/);
-assert.match(html,/if\(!canEditNow\(\)\|\|accountScope\.uid!==uid\|\|current\?\.id!==shiftId\|\|current\.draft\?\.id!==recordId/);
+assert.match(html,/getShift\(\)===shift.*shift\.draft===draft/);
 const inline=html.slice(html.indexOf('function renderMeterHighwayInline('),html.indexOf('function renderMeterUberSettlement('));
 for(const meta of [{highwaySections:[{mode:'実'},{mode:'空'}]},{}]){
  const shift={draft:{kind:'ride',meta,raw:{}}};
