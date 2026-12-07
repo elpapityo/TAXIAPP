@@ -8,6 +8,7 @@ const sourceContext={};
 vm.createContext(sourceContext);
 vm.runInContext(js,sourceContext);
 const create=sourceContext.TAXIAPP_DEVICE_SESSION.create;
+const storageAdapter=map=>({getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v)),removeItem:k=>map.delete(k)});
 const user={uid:'uid-same-account'},current={sessionId:null},subscribers=new Set();
 let writeCount=0, seq=0,listenerCount=0;
 function snapshot(){
@@ -34,7 +35,7 @@ const f={
   return ()=>subscribers.delete(fn);
  }
 };
-function client(storage,viewer=false){
+function client(storage,viewer=false,local=new Map()){
  let mode='legacy';
  const auth={currentUser:user};
  const sessionStorage={
@@ -44,7 +45,7 @@ function client(storage,viewer=false){
  const crypto={randomUUID(){
   seq++;return '00000000-0000-4000-a000-'+String(seq).padStart(12,'0');
  }};
- const codeContext={sessionStorage,crypto,Uint8Array,auth};
+ const codeContext={sessionStorage,crypto,Uint8Array,auth,localStorage:storageAdapter(local)};
  // Controller resolves browser globals where the factory is created,
  // so execute a separate copy in the client-specific global.
  vm.createContext(codeContext);vm.runInContext(js,codeContext);
@@ -75,8 +76,8 @@ const flush=async()=>{for(let i=0;i<12;i++)await new Promise(r=>setImmediate(r))
  assert.equal(c.mode(),'viewer');
  assert.equal(writeCount,3);
  // Reloading a superseded browser tab must not reclaim the session.
- const storage=new Map();
- const oldTab=client(storage);
+ const storage=new Map(),local=new Map();
+ const oldTab=client(storage,false,local);
  await oldTab.obj.begin(user);await flush();
  assert.equal(oldTab.mode(),'writer');
  const newTab=client(new Map());
@@ -84,7 +85,7 @@ const flush=async()=>{for(let i=0;i<12;i++)await new Promise(r=>setImmediate(r))
  assert.equal(newTab.mode(),'writer');
  const before=writeCount;
  oldTab.obj.clear();
- const refreshed=client(storage);
+ const refreshed=client(storage,false,local);
  await refreshed.obj.begin(user);await flush();
  assert.equal(refreshed.mode(),'viewer','old session stays viewer after a reload');
  assert.equal(writeCount,before,'old session reload must not write');
@@ -102,7 +103,7 @@ const flush=async()=>{for(let i=0;i<12;i++)await new Promise(r=>setImmediate(r))
   const ctx={
    sessionStorage:{getItem:k=>fakeStorage.get(k)||null,setItem:(k,v)=>fakeStorage.set(k,v)},
    crypto:{randomUUID:()=> '00000000-0000-4000-a000-000000000321'},
-   Uint8Array
+   Uint8Array,localStorage:storageAdapter(new Map())
   };
   vm.createContext(ctx);vm.runInContext(js,ctx);
   let state='pending';
@@ -132,7 +133,7 @@ const flush=async()=>{for(let i=0;i<12;i++)await new Promise(r=>setImmediate(r))
  // A denied server listener plus a successful write must never grant editing.
  const suspicious=(()=>{
   const c={sessionStorage:{getItem:()=>null,setItem(){}},
-    crypto:{randomUUID:()=> '00000000-0000-4000-a000-000000000432'},Uint8Array};
+    crypto:{randomUUID:()=> '00000000-0000-4000-a000-000000000432'},Uint8Array,localStorage:storageAdapter(new Map())};
   vm.createContext(c);vm.runInContext(js,c);
   let state='pending',writes=0;
   const obj=c.TAXIAPP_DEVICE_SESSION.create({
@@ -158,7 +159,7 @@ const flush=async()=>{for(let i=0;i<12;i++)await new Promise(r=>setImmediate(r))
  // logging out or reloading; until then both devices stay read-only.
  let permit=false,reconnections=0,deniedWriteCount=0;
  const recoverContext={sessionStorage:{getItem:()=>null,setItem(){}},
-  crypto:{randomUUID:()=> '00000000-0000-4000-a000-000000000777'},Uint8Array};
+  crypto:{randomUUID:()=> '00000000-0000-4000-a000-000000000777'},Uint8Array,localStorage:storageAdapter(new Map())};
  vm.createContext(recoverContext);vm.runInContext(js,recoverContext);
  let recoverMode='pending',recoverDoc='',recoverNotify=null;
  const recovery=recoverContext.TAXIAPP_DEVICE_SESSION.create({
@@ -206,5 +207,21 @@ const flush=async()=>{for(let i=0;i<12;i++)await new Promise(r=>setImmediate(r))
  assert.equal(passive.mode(),'viewer');
  assert.equal(writeCount,beforePassiveWrites,
   'restored login without a stored session must not evict the editor');
+ // Handoff persists across a fresh sessionStorage (browser restart).
+ const handoffLocal=new Map();
+ const handoff=client(new Map(),false,handoffLocal);
+ await handoff.obj.begin(user);await flush();
+ assert.equal(handoff.mode(),'writer');
+ handoff.obj.viewOnly();
+ assert.equal(handoff.obj.canWrite(),false);
+ handoff.obj.clear();
+ const handedOffWrites=writeCount;
+ const restarted=client(new Map(),false,handoffLocal);
+ await restarted.obj.begin(user);await flush();
+ assert.equal(restarted.mode(),'viewer');
+ assert.equal(writeCount,handedOffWrites);
+ await restarted.obj.claim();await flush();
+ assert.equal(restarted.mode(),'writer');
+ assert.equal(handoffLocal.size,0,'explicit verified takeover clears handoff marker');
  console.log('Device sessions passed: single editor, no legacy bypass, denied watcher and takeover safety.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

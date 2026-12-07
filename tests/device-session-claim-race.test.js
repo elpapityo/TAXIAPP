@@ -4,6 +4,7 @@ const vm=require('node:vm');
 const fs=require('node:fs');
 const path=require('node:path');
 const js=fs.readFileSync(path.join(__dirname,'..','device-session.js'),'utf8');
+const storageAdapter=map=>({getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v)),removeItem:k=>map.delete(k)});
 const user={uid:'user-claim-race'};
 const flush=async()=>{for(let n=0;n<20;n++)await new Promise(r=>setImmediate(r));};
 function setup({ackFirst=false,cachePulse=false,wrongSession=false,denied=false}={}){
@@ -12,7 +13,7 @@ function setup({ackFirst=false,cachePulse=false,wrongSession=false,denied=false}
  const storage=new Map([['taxiapp-current-session-v1-'+user.uid,oldId]]);
  const c={
   sessionStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},
-  crypto:{randomUUID:()=> '00000000-0000-4000-a000-000000000555'},Uint8Array,
+  localStorage:storageAdapter(new Map()),crypto:{randomUUID:()=> '00000000-0000-4000-a000-000000000555'},Uint8Array,
  };
  vm.createContext(c);vm.runInContext(js,c);
  const snap=(value,hasPendingWrites=false,fromCache=false)=>({

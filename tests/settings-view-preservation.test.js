@@ -40,7 +40,7 @@ const context={
  pendingRender:false,renderAfterKeypad:false,saveRenderPending:false,dutyInputAfterRender:'',
  window:windowMock,appEl,storageStatus:'IndexedDB',
  operationPanelOpen:{live:true,summary:false},
- applyUi(){},selectedShift(){return null;},header(){return '';},
+ applyUi(){},canEditNow(){return true;},getShift(){return null;},displayPrefs(){return {};},syncDispatchSourcePopup(){},selectedShift(){return null;},header(){return '';},
  renderNav(){return '';},renderDrive(){return 'test-drive';},
  renderOperations(){return '';},renderHistory(){return '';},
  renderHighwayReport(){return '';},renderPrint(){return '';},
@@ -88,7 +88,7 @@ assert.doesNotMatch(body('setUiOption','getShift'),/\brender\(\)/,
  'a display setting must not redraw the open Settings page');
 assert.doesNotMatch(body('setInputOption','renderInputChoice'),/\brender\(\)/,
  'a keyboard setting must not redraw the open Settings page');
-assert.doesNotMatch(body('handleSheetTargetSetting','renderDataManagement'),/\brender\(\)/,
+assert.doesNotMatch(body('handleSheetTargetSetting','managementSubNav'),/\brender\(\)/,
  'a Google setting must not redraw the open Settings page');
 
 // Execute the real cloud panel adapter with a stub sync engine. The 20-second

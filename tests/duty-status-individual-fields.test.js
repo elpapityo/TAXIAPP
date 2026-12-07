@@ -13,7 +13,7 @@ const status={
  dispatchSource:'GO',dispatchType:'その他・無線',payment:'未選択',meter:'未入力',highway:'実車高速'
 };
 const blank={id:'abc',date:'2026-10-20',startedAt:'08:00',records:[],settings:{},
- draft:{kind:'ride'},waiting:null,breakActive:null};
+ draft:{kind:'ride',raw:{}},waiting:null,breakActive:null};
 let renderCount=0,saves=0;
 const context={
  model,Date,
@@ -53,8 +53,11 @@ const stored=JSON.stringify(saved);
 for(let mask=0;mask<1024;mask++){
  model.prefs.driveStatusFields=Object.fromEntries(keys.map((k,i)=>[k,Boolean(mask&(1<<i))]));
  const output=render();
+ // ca3869c: payment and meter are always shown in an otherwise visible
+ // ride summary, independently of individual optional-field settings.
+ const summaryVisible=['state','dispatchType','payment','highway','from','to'].some(k=>model.prefs.driveStatusFields[k]);
  for(const [key,token] of cells){
-  assert.equal(output.includes(token),model.prefs.driveStatusFields[key],
+  assert.equal(output.includes(token),['payment','meter'].includes(key)?summaryVisible:model.prefs.driveStatusFields[key],
     'wrong visibility at mask '+mask+' for '+key);
  }
  if(!model.prefs.driveStatusFields.from && !model.prefs.driveStatusFields.to){
@@ -103,5 +106,9 @@ blank.draft=null;status.state='空車・流し中';status.waiting=false;status.d
 assert.doesNotMatch(render(),/data-duty-field="elapsed"/);
 blank.draft={kind:'ride',raw:{M:'08:30'}};status.state='実車中';
 assert.doesNotMatch(render(),/data-duty-field="elapsed"/);
+assert.match(render(),/data-duty-field="payment"/,'settlement status remains visible regardless of optional settings');
+assert.match(render(),/data-duty-field="meter"/);
+blank.draft.raw.M='';
+assert.match(render(),/data-action="meterSettle"/,'payment operation stays accessible during ride');
 assert.equal(JSON.stringify(saved),stored,'表示変更で保存原本を変更しない');
 console.log('PASS 1024 visibility combinations and hidden meter-mode alight clock; existing duty data untouched');

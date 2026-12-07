@@ -142,11 +142,13 @@ function client(name,svc,model,failReceive=false,remoteOnDemand=false){
  assert.equal(raceServer.cloud.get(id).shift.startingOdo,'20');
  assert.equal(race.app.status().conflicts.length,1);
  const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
- for(const literal of ['bidirectional-sync.js?v=20261023-bootstrap-conflict','cloud-sync-ui.js?v=20261026-owner-trash',
+ for(const literal of [
   'syncUI.panel()','syncUI.run(true)','syncMode','googlePostRequest(',
   'if(sheetTargetPrefs().syncMode===\'on\'){syncUI.schedule();return;}']){
   assert.ok(html.includes(literal),'missing '+literal);
  }
+ assert.match(html,/<script src="\.\/bidirectional-sync\.js\?v=\d{8}[\w-]*"><\/script>/);
+ assert.match(html,/<script src="\.\/cloud-sync-ui\.js\?v=\d{8}[\w-]*"><\/script>/);
  const pageVersion=html.match(/<title>TAXIAPP (v\d+\.\d+\.\d+(?:-dev\.\d+)?) — 乗務日報<\/title>/)?.[1];
  const minimumMigrationVersion=Number(pageVersion?.match(/^v0\.3\.(\d+)(?:-dev\.\d+)?$/)?.[1]);
  assert.ok(Number.isInteger(minimumMigrationVersion)&&minimumMigrationVersion>=147,

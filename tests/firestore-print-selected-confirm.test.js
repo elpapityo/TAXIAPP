@@ -29,7 +29,8 @@ const index={getLastRow:()=>2,getRange:(r,c,h,w)=>{
  throw Error('unexpected index '+r+' '+c+' '+w);
 }};
 const originals={getLastRow:()=>legacy?2:1,getRange:()=>range([[legacy?id:'']])};
-const paper={getRange:address=>{assert.equal(address,'X23');return range([[printMeter]]);}};
+let printCancel=0;
+const paper={getRange:address=>{assert.ok(['X23','AG25'].includes(address));return range([[address==='AG25'?printCancel:printMeter]]);}};
 const ss={getSheetByName:name=>({
  'TAXIAPP_印刷操作':operation,'TAXIAPP_乗務一覧':index,
  'TAXIAPP_同期原本':originals,'補助簿印刷用':paper,'補助簿印刷用_2頁':{}
@@ -48,6 +49,9 @@ const good=ctx.applySelectedPrintShift();
 assert.equal(good.ok,true);assert.equal(good.shiftId,id);assert.equal(good.meter,1000);
 assert.equal(firestoreReads,0,'Google側の印刷確認ではFirebaseのIDトークンなしに原本を読まない');
 assert.equal(journalChecks,1,'事前転送の本人確認済み版管理を照合');
+printCancel=700;printMeter=1700;assert.equal(ctx.applySelectedPrintShift().meter,1000);
+printMeter=1701;assert.throws(()=>ctx.applySelectedPrintShift(),/メーター売上/);
+printCancel=0;printMeter=1000;
 selected='別の乗務';assert.throws(()=>ctx.applySelectedPrintShift(),/印刷対象/);
 selected=label;derived='shift-9999999999999-other';
 assert.throws(()=>ctx.applySelectedPrintShift(),/印刷対象ID/);
